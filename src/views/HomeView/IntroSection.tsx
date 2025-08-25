@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 
 interface IntroItem {
   title: string
@@ -28,36 +28,96 @@ const introItems: IntroItem[] = [
   },
   {
     title: '选课助手',
-    description: '每一门选修课，都应是一次有趣的探索，而非一场未知的赌博。hustoday 的「爱选修」功能，汇集了华科史上最全的选修课程库，与历届学长学姐最真实的“避坑”指南和高分评价，让你的每一分学分都物超所值。',
+    description: '每一门选修课，都应是一次有趣的探索，而非一场未知的赌博。hustoday 的「爱选修」功能，汇集了华科史上最全的选修课程库，与历届学长学姐最真实的"避坑"指南和高分评价，让你的每一分学分都物超所值。',
     imageUrl: '/images/intro/选课助手.svg',
     imageAlt: '选课助手'
   }
 ]
 
 export default function IntroSection () {
+  const [visibleItems, setVisibleItems] = useState<Set<number>>(new Set())
+  const itemRefs = useRef<(HTMLDivElement | null)[]>([])
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const index = parseInt(entry.target.getAttribute('data-index') || '0')
+            setVisibleItems(prev => new Set([...prev, index]))
+          }
+        })
+      },
+      {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+      }
+    )
+
+    itemRefs.current.forEach((ref) => {
+      if (ref) {
+        observer.observe(ref)
+      }
+    })
+
+    return () => observer.disconnect()
+  }, [])
+
   return (
     <section className='flex flex-col items-center bg-gray-50 py-23'>
       {/* 内容区域 */}
       <div className='flex flex-col gap-30 md:gap-70 max-w-70 md:max-w-[77vw]'>
         {introItems.map((item, index) => (
-          <div key={index} className='group'>
+          <div
+            key={index}
+            className='group'
+            ref={(el) => {
+              itemRefs.current[index] = el
+            }}
+            data-index={index}
+          >
             <div
               className={`
                 flex flex-col
                 md:flex-row items-center
                 gap-6 md:gap-[7%]
                 ${index % 2 === 0 ? 'md:flex-row-reverse' : ''}
+                transition-all duration-1000 ease-out
+                ${visibleItems.has(index)
+                  ? 'opacity-100 translate-y-0'
+                  : 'opacity-0 translate-y-8'
+                }
               `}
             >
               {/* 文字区域 */}
-              <div className='w-full md:flex-1 text-center md:text-left space-y-3 md:space-x-6'>
+              <div
+                className={`
+                  w-full md:flex-1 text-center md:text-left space-y-3 md:space-x-6
+                  transition-all duration-700 ease-out delay-200
+                  ${visibleItems.has(index)
+                    ? 'opacity-100 translate-x-0'
+                    : index % 2 === 0
+                      ? 'opacity-0 translate-x-8'
+                      : 'opacity-0 -translate-x-8'
+                  }
+                `}
+              >
                 <img src={`/images/intro/t-${item.title}.svg`} alt={item.title} className='h-8 w-auto mx-auto md:mx-0' />
                 <p className='text-gray-600 leading-relaxed text-4 leading-6 font-alibaba_puhuiti font-thin'>
                   {item.description}
                 </p>
               </div>
               {/* 图片区域 */}
-              <div className='w-full md:flex-1'>
+              <div
+                className={`
+                  w-full md:flex-1
+                  transition-all duration-700 ease-out delay-400
+                  ${visibleItems.has(index)
+                    ? 'opacity-100 scale-100'
+                    : 'opacity-0 scale-95'
+                  }
+                `}
+              >
                 <img
                   src={item.imageUrl}
                   alt={item.imageAlt}
