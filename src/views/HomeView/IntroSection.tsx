@@ -1,0 +1,74 @@
+import React from 'react'
+
+interface IntroItem {
+  title: string
+  description: string
+  imageUrl: string
+  imageAlt: string
+}
+
+const introItems: IntroItem[] = [
+  {
+    title: '智能日程',
+    description: '还在为手动录入实验课、实训课而烦恼吗？hustoday 能一键智能导入你的全部课表，精准识别所有课程类型。搭配免费的桌面小组件，让你的大学生活，从此告别匆忙，尽在掌握。',
+    imageUrl: '/images/intro/智能日程.svg',
+    imageAlt: '智能日程'
+  },
+  {
+    title: '校园热点',
+    description: '由「喻家山下」团队为 hustoday 独家运营，无论是选课通知、重要讲座，还是人声鼎沸的校园热点，我们都为你精准推送。无需费力搜寻，让你足不出户，也能成为最了解华科的人。',
+    imageUrl: '/images/intro/校园热点.svg',
+    imageAlt: '校园热点'
+  },
+  {
+    title: '全面搜索',
+    description: '还在为找一份通知、一个邮箱、或是一个办事流程而焦头烂额？hustoday 的全面搜索功能，为你聚合了你需要的答案，不必再迷失于繁杂的网页中，只是一次输入，剩下的，请放心交给我们。',
+    imageUrl: '/images/intro/全面搜索.svg',
+    imageAlt: '全面搜索'
+  },
+  {
+    title: '选课助手',
+    description: '每一门选修课，都应是一次有趣的探索，而非一场未知的赌博。hustoday 的「爱选修」功能，汇集了华科史上最全的选修课程库，与历届学长学姐最真实的“避坑”指南和高分评价，让你的每一分学分都物超所值。',
+    imageUrl: '/images/intro/选课助手.svg',
+    imageAlt: '选课助手'
+  }
+]
+
+export default function IntroSection () {
+  return (
+    <section className='flex flex-col items-center bg-gray-50 py-23'>
+      {/* 内容区域 */}
+      <div className='flex flex-col gap-30 md:gap-70 max-w-70 md:max-w-[77vw]'>
+        {introItems.map((item, index) => (
+          <div key={index} className='group'>
+            <div
+              className={`
+                flex flex-col
+                md:flex-row items-center
+                gap-6 md:gap-[7%]
+                ${index % 2 === 0 ? 'md:flex-row-reverse' : ''}
+              `}
+            >
+              {/* 文字区域 */}
+              <div className='w-full md:flex-1 text-center md:text-left space-y-3 md:space-x-6'>
+                <img src={`/images/intro/t-${item.title}.svg`} alt={item.title} className='h-8 w-auto mx-auto md:mx-0' />
+                <p className='text-gray-600 leading-relaxed text-4 leading-6 font-alibaba_puhuiti font-thin'>
+                  {item.description}
+                </p>
+              </div>
+              {/* 图片区域 */}
+              <div className='w-full md:flex-1'>
+                <img
+                  src={item.imageUrl}
+                  alt={item.imageAlt}
+                  className='block w-full h-auto object-contain'
+                  style={{ maxHeight: '24rem' }}
+                />
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+  )
+}
