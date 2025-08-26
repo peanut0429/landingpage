@@ -46,10 +46,10 @@ export default function DesktopFooter () {
             <a href='#'>日常招新报名</a>
           </div>
           <div className='leading-6 mb-1'>
-            <a href='#'>用户协议</a>
+            <a href='/contracts/agreement'>用户协议</a>
           </div>
           <div className='leading-6'>
-            <a href='#'>隐私政策</a>
+            <a href='/contracts/privacy'>隐私政策</a>
           </div>
         </div>
         {/* 关注我们 */}

@@ -49,8 +49,8 @@ export default function MobileFooter () {
       </div>
       <hr className='w-[90%] border-t border-[#ED7370] mt-10 mb-4' />
       <div className='flex flex-col items-center gap-2 mb-4'>
-        <a href='#' className='leading-6 underline'>隐私政策</a>
-        <a href='#' className='leading-6 underline'>服务条款</a>
+        <a href='/contracts/privacy' className='leading-6 underline'>隐私政策</a>
+        <a href='/contracts/agreement' className='leading-6 underline'>服务条款</a>
       </div>
       <div className='flex items-center justify-center gap-2 mt-4 mb-8'>
         <span>© 2025 冰岩在线 版权所有</span>
