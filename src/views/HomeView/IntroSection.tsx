@@ -64,9 +64,10 @@ export default function IntroSection () {
   }, [])
 
   return (
-    <section className='flex flex-col items-center bg-gray-50 py-23'>
+    <section className='flex flex-col items-center bg-gray-50'>
+      <FolderDiv />
       {/* 内容区域 */}
-      <div className='flex flex-col gap-30 md:gap-70 max-w-70 md:max-w-[77vw]'>
+      <div className='flex flex-col gap-30 md:gap-70 max-w-70 md:max-w-[77vw] py-23'>
         {introItems.map((item, index) => (
           <div
             key={index}
@@ -93,7 +94,7 @@ export default function IntroSection () {
               <div
                 className={`
                   w-full md:flex-1 text-center md:text-left space-y-3 md:space-x-6
-                  transition-all duration-700 ease-out delay-200
+                  transition-all duration-700 ease-out
                   ${visibleItems.has(index)
                     ? 'opacity-100 translate-x-0'
                     : index % 2 === 0
@@ -111,7 +112,7 @@ export default function IntroSection () {
               <div
                 className={`
                   w-full md:flex-1
-                  transition-all duration-700 ease-out delay-400
+                  transition-all duration-700 ease-out delay-100
                   ${visibleItems.has(index)
                     ? 'opacity-100 scale-100'
                     : 'opacity-0 scale-95'
@@ -130,5 +131,20 @@ export default function IntroSection () {
         ))}
       </div>
     </section>
+  )
+}
+
+function FolderDiv () {
+  return (
+    <div className='w-full hidden md:block h-23 relative overflow-hidden'>
+      <div className='bg-[#FFF8F2] absolute w-[33vw] right-0 top-0 bottom-0' />
+      <div
+        className='bg-gray-50 absolute w-[15vw] right-[23vw] top-0 bottom-0 rounded-tr-[3rem]'
+        style={{
+          transform: 'skew(4.22deg)',
+          boxShadow: '8px 5px 10px 0 rgba(0, 0, 0, 0.1)'
+        }}
+      />
+    </div>
   )
 }

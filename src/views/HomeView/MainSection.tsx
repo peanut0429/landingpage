@@ -1,24 +1,56 @@
+// 按照图片和指示，重新调整卡片的相对位置，确保在md屏幕下1-6号卡片布局与图片一致
+const cards = [
+  {
+    src: '/images/cards/1.svg',
+    smShow: true,
+    className: 'w-[56vw] left-[7vw] top-[28vh] md:w-[21vw] md:left-[7vw] md:top-[19vh]'
+  },
+  {
+    src: '/images/cards/2.svg',
+    smShow: false,
+    className: 'md:w-[21vw] md:left-[7vw] md:top-[43vh]'
+  },
+  {
+    src: '/images/cards/3.svg',
+    smShow: false,
+    className: 'md:w-[21vw] md:left-[8vw] md:top-[64vh]'
+  },
+  {
+    src: '/images/cards/4.svg',
+    smShow: true,
+    className: 'w-[35vw] right-[8vw] top-[32vh] md:w-[17vw] md:right-[25vw] md:top-[21vh]'
+  },
+  {
+    src: '/images/cards/5.svg',
+    smShow: false,
+    className: 'md:w-[13vw] md:right-[8vw] md:top-[20vh]'
+  },
+  {
+    src: '/images/cards/6.svg',
+    smShow: false,
+    className: 'md:w-[21vw] md:right-[4vw] md:top-[43vh]'
+  }
+]
+
 export default function MainSection () {
   return (
-    <section>
-      <div className='flex flex-col items-center justify-center min-h-screen bg-[#FFF8F2] px-4 py-8'>
-        {/* 卡片图片部分 */}
-        <div className='flex flex-col items-center w-full mb-6'>
-          <div className='relative flex flex-row justify-center w-full mb-4'>
-            <img
-              src='https://cdn.jsdelivr.net/gh/hustoday/assets@main/card1.png'
-              alt='课程卡片'
-              className='w-56 lg:w-72 shadow-lg rounded-lg rotate-[-8deg] absolute left-1/2 -translate-x-1/2 top-0 z-10'
-              style={{ top: 0, left: '45%' }}
-            />
-            <img
-              src='https://cdn.jsdelivr.net/gh/hustoday/assets@main/card2.png'
-              alt='事件卡片'
-              className='w-48 lg:w-64 shadow-md rounded-lg rotate-[10deg] absolute left-1/2 -translate-x-1/2 top-10 z-0'
-              style={{ top: 40, left: '55%' }}
-            />
-          </div>
-        </div>
+    <section className='w-screen h-screen relative bg-[#FFF8F2]'>
+      {/* 卡片图片部分 */}
+      <div className='absolute left-0 w-screen top-0 bottom-0 z-1'>
+        {cards.map((card, index) => (
+          <img
+            key={index}
+            src={card.src}
+            onError={(e) => {
+              const target = e.target as HTMLImageElement
+              target.classList.add('hidden')
+            }}
+            className={'absolute ' + card.className + (card.smShow ? '' : ' hidden md:block')}
+          />
+        ))}
+      </div>
+      {/* 主体部分 */}
+      <div className='flex flex-col items-center justify-center min-h-screen px-4 pt-[14vh] pb-8 md:py-8 absolute left-0 w-screen top-0 bottom-0 z-2'>
         {/* 标题部分 */}
         <h2
           className='mb-2 text-[#2D1B0F] text-[48px] leading-[44px] font-bold text-center tracking-[0px] lg:text-[99px] lg:leading-[90px]'
@@ -36,7 +68,7 @@ export default function MainSection () {
         <div className='flex flex-row gap-4 w-full max-w-[100vw] justify-center'>
           <a
             href='#'
-            className='flex items-center justify-center px-6 py-2 rounded-full bg-[#FF7667] text-white font-bold shadow hover:bg-[#ff3b2f] transition font-10 lg:font-18'
+            className='flex items-center justify-center px-6 py-3 rounded-full bg-[#FF7667] text-white font-bold shadow hover:bg-[#ff3b2f] transition font-10 lg:font-18'
           >
             <img src='/images/apple.svg' className='w-5 h-5 mr-2' />
             <div>
@@ -46,7 +78,7 @@ export default function MainSection () {
           </a>
           <a
             href='#'
-            className='flex items-center justify-center px-6 py-6 rounded-full bg-[#FF7667] text-white font-bold shadow hover:bg-[#ff3b2f] transition font-10 lg:font-18'
+            className='flex items-center justify-center px-6 py-3 rounded-full bg-[#FF7667] text-white font-bold shadow hover:bg-[#ff3b2f] transition font-10 lg:font-18'
           >
             <img src='/images/android.svg' className='w-5 h-5 mr-2' />
             <div className='flex-1 flex items-center justify-center'>
