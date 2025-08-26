@@ -12,8 +12,15 @@
   src: url('/fonts/Alibaba_PuHuiTi_2.0_95_ExtraBold_95_ExtraBold.ttf') format('truetype');
   font-weight: 700;
   font-style: normal;
+  font-display: swap;
 }
 
 @theme {
-  --font-alibaba_puhuiti: 'Alibaba_PuHuiTi', serif;
+  --font-alibaba_puhuiti: 'Alibaba_PuHuiTi', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+}
+
+/* 全局字体设置 */
+body {
+  font-family: 'Alibaba_PuHuiTi', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  font-display: swap;
 }
