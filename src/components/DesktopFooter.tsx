@@ -1,6 +1,6 @@
 export default function DesktopFooter () {
   return (
-    <footer className='w-full py-22 px-8 lg:pl-12 lg:pr-25 flex flex-row items-start text-left bg-gray-50 gap-14'>
+    <footer className='w-full py-22 px-8 lg:pl-12 lg:pr-20 flex flex-row items-start text-left bg-gray-50 gap-14'>
       {/* 左侧LOGO与介绍 */}
       <div className='flex-1 min-w-[220px] flex flex-col flex-[2] gap-2'>
         <div className='mb-2'>
@@ -40,9 +40,9 @@ export default function DesktopFooter () {
         <div className='flex flex-col flex-[2]'>
           <div className='text-[#ED7370] font-bold leading-6 text-base mb-6'>相关链接</div>
           <div className='leading-6 mb-1'>
-            <a href='#'>冰岩作坊</a>
+            <a href='https://www.binyan.net'>冰岩作坊</a>
           </div>
-          <div className='leading-6 mb-1'>
+          <div className='leading-6 mb-1 hidden'>
             <a href='#'>日常招新报名</a>
           </div>
           <div className='leading-6 mb-1'>
@@ -53,19 +53,24 @@ export default function DesktopFooter () {
           </div>
         </div>
         {/* 关注我们 */}
-        <div className='flex flex-col flex-[2]'>
+        <div className='flex flex-col flex-[3]'>
           <div className='text-[#ED7370] font-bold leading-6 text-base mb-6'>关注我们</div>
-          <div className='leading-6'>
-            <span className='text-[#FFA8AA] text-[0.83rem]'>小红书 </span>
-            <span>HUSTODAY</span>
-          </div>
-          <div className='leading-6'>
-            <span className='text-[#FFA8AA] text-[0.83rem]'>小红书 </span>
-            <span>冰岩作坊</span>
-          </div>
-          <div className='leading-6'>
-            <span className='text-[#FFA8AA] text-[0.83rem]'>公众号 </span>
-            <span>冰岩作坊</span>
+          <div className='flex flex-row flex-wrap items-center gap-2'>
+            <div>
+              <div className='leading-6'>
+                <span className='text-[#FFA8AA] text-[0.83rem]'>小红书 </span>
+                <a href='https://www.xiaohongshu.com/user/profile/626e954c00000000210259f5'>HUSTODAY</a>
+              </div>
+              <div className='leading-6'>
+                <span className='text-[#FFA8AA] text-[0.83rem]'>小红书 </span>
+                <a href='https://www.xiaohongshu.com/user/profile/6256f172000000001000684c'>冰岩作坊</a>
+              </div>
+              <div className='leading-6'>
+                <span className='text-[#FFA8AA] text-[0.83rem]'>公众号 </span>
+                <span>冰岩作坊</span>
+              </div>
+            </div>
+            <img src='/images/qrcode-by-wx.jpg' alt='冰岩作坊' className='w-[64px] h-[64px]' />
           </div>
         </div>
       </div>

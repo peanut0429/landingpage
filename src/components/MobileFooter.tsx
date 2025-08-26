@@ -9,10 +9,10 @@ export default function MobileFooter () {
           <div className='text-base font-bold mb-2 text-[#ED7370]'>加入我们</div>
           <div className='w-32 mx-auto'>
             <div className='leading-6'>
-              启明学院 - 冰岩作坊
+              <a href='https://m.binyan.net'>冰岩作坊</a>
             </div>
-            <div className='leading-6'>
-              日常榜招新群
+            <div className='leading-6 hidden'>
+              日常招新报名
             </div>
           </div>
         </div>
@@ -21,15 +21,18 @@ export default function MobileFooter () {
           <div className='w-fit mx-auto text-left'>
             <div className='leading-6'>
               <span className='text-[#FFA8AA] text-[0.83rem] font-bold'>小红书 </span>
-              <span className='break-all'>HUSTODAY</span>
+              <a href='https://www.xiaohongshu.com/user/profile/626e954c00000000210259f5'>HUSTODAY</a>
             </div>
             <div className='leading-6'>
               <span className='text-[#FFA8AA] text-[0.83rem] font-bold'>小红书 </span>
-              <span className='break-all'>冰岩作坊</span>
+              <a href='https://www.xiaohongshu.com/user/profile/6256f172000000001000684c'>冰岩作坊</a>
             </div>
             <div className='leading-6'>
               <span className='text-[#FFA8AA] text-[0.83rem] font-bold'>公众号 </span>
               <span className='break-all'>冰岩作坊</span>
+            </div>
+            <div>
+              <img src='/images/qrcode-by-wx.jpg' alt='冰岩作坊' className='w-15 h-15 mx-auto' />
             </div>
           </div>
         </div>
