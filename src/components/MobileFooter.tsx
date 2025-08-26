@@ -42,7 +42,7 @@ export default function MobileFooter () {
             </div>
             <div className='leading-6'>
               <span className='text-[#FFA8AA] text-[0.83rem] font-bold'>地址 </span>
-              <span>武汉市洪山区珞喻路1037号元慧楼1006</span>
+              <span>武汉市洪山区珞喻路1037号亮胜楼1006</span>
             </div>
           </div>
         </div>
