@@ -25,10 +25,10 @@ export default function DesktopFooter () {
           <div className='leading-6 mb-1'>
             <span className='text-[#FFA8AA] text-[0.83rem]'>邮箱 </span>
             <a
-              href='mailto:contact@binyan.net'
+              href='mailto:contact@bingyan.net'
               className='underline'
             >
-              CONTACT@BINYAN.NET
+              CONTACT@BINGYAN.NET
             </a>
           </div>
           <div className='leading-6'>
@@ -40,7 +40,7 @@ export default function DesktopFooter () {
         <div className='flex flex-col flex-[2]'>
           <div className='text-[#ED7370] font-bold leading-6 text-base mb-6'>相关链接</div>
           <div className='leading-6 mb-1'>
-            <a href='https://www.binyan.net'>冰岩作坊</a>
+            <a href='https://www.bingyan.net'>冰岩作坊</a>
           </div>
           <div className='leading-6 mb-1 hidden'>
             <a href='#'>日常招新报名</a>

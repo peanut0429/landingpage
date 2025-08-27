@@ -9,7 +9,7 @@ export default function MobileFooter () {
           <div className='text-base font-bold mb-2 text-[#ED7370]'>加入我们</div>
           <div className='w-32 mx-auto'>
             <div className='leading-6'>
-              <a href='https://m.binyan.net'>冰岩作坊</a>
+              <a href='https://m.bingyan.net'>冰岩作坊</a>
             </div>
             <div className='leading-6 hidden'>
               日常招新报名
@@ -41,7 +41,7 @@ export default function MobileFooter () {
           <div className='w-fit mx-auto text-left'>
             <div className='leading-6'>
               <span className='text-[#FFA8AA] text-[0.83rem] font-bold'>邮箱 </span>
-              <a href='mailto:contact@binyan.net' className='underline'>CONTACT@BINYAN.NET</a>
+              <a href='mailto:contact@bingyan.net' className='underline'>CONTACT@BINGYAN.NET</a>
             </div>
             <div className='leading-6'>
               <span className='text-[#FFA8AA] text-[0.83rem] font-bold'>地址 </span>

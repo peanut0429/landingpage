@@ -85,7 +85,7 @@ export default function IntroSection () {
   }, [])
 
   return (
-    <section className='flex flex-col items-center bg-gray-50'>
+    <section className='flex flex-col items-center bg-gray-50' id='intro'>
       <FolderDiv />
       {/* 内容区域 */}
       <div className='flex flex-col gap-30 md:gap-70 max-w-70 md:max-w-[77vw] py-23'>

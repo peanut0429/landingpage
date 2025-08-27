@@ -134,7 +134,7 @@ const FloatingCard = ({ card, index }: { card: any; index: number }) => {
 
 export default function MainSection () {
   return (
-    <section className='w-screen h-screen relative bg-[#FFF8F2]'>
+    <section className='w-screen h-screen relative bg-[#FFF8F2]' id='main'>
       {/* 卡片图片部分 */}
       <div className='absolute left-0 w-screen top-0 bottom-0 z-1'>
         {cards.map((card, index) => (
