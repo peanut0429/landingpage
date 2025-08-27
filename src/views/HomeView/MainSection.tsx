@@ -159,24 +159,28 @@ export default function MainSection () {
         {/* 下载按钮 */}
         <div className='flex flex-row gap-4 w-full max-w-[100vw] justify-center'>
           <a
-            href='#'
+            href='https://testflight.apple.com/join/5F3p99J7'
+            target='_blank'
+            rel='noreferrer'
             className='flex items-center justify-center px-6 py-3 rounded-full bg-[#FF7667] text-white font-bold shadow hover:bg-[#ff3b2f] transition font-10 lg:font-18'
           >
             <img src='/images/apple.svg' className='w-5 h-5 mr-2' />
             <div>
-              <span className='inline-block'>AppStore</span>&nbsp;
-              <span className='inline-block'>下载</span>
+              <span className='inline-block'>iOS</span>&nbsp;
+              <span className='inline-block'>内测</span>
             </div>
           </a>
           <a
-            href='#'
+            href='https://hustapp-cdn.hust.online/artifacts/android/116/app-release.apk'
+            target='_blank'
+            rel='noreferrer'
             className='flex items-center justify-center px-6 py-3 rounded-full bg-[#FF7667] text-white font-bold shadow hover:bg-[#ff3b2f] transition font-10 lg:font-18'
           >
             <img src='/images/android.svg' className='w-5 h-5 mr-2' />
             <div className='flex-1 flex items-center justify-center'>
               <div>
                 <span className='inline-block'>Android</span>&nbsp;
-                <span className='inline-block'>下载</span>
+                <span className='inline-block'>内测</span>
               </div>
             </div>
           </a>
