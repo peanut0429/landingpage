@@ -174,7 +174,7 @@ function FolderDiv () {
     <div className='w-full hidden md:block h-23 relative overflow-hidden'>
       <div className='bg-[#FFF8F2] absolute w-[33vw] right-0 top-0 bottom-0' />
       <div
-        className='bg-[#FFF8F2] absolute w-[15vw] right-[23vw] top-0 bottom-0 rounded-tr-[3rem]'
+        className='bg-gray-50 absolute w-[15vw] right-[23vw] top-0 bottom-0 rounded-tr-[3rem]'
         style={{
           transform: 'skew(4.22deg)',
           boxShadow: '8px 5px 10px 0 rgba(0, 0, 0, 0.1)'

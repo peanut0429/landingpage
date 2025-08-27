@@ -1,36 +1,136 @@
-// 按照图片和指示，重新调整卡片的相对位置，确保在md屏幕下1-6号卡片布局与图片一致
+import React, { useState, useEffect, useRef } from 'react'
+
 const cards = [
   {
     src: '/images/cards/1.svg',
     smShow: true,
-    className: 'w-[56vw] left-[7vw] top-[28vh] md:w-[21vw] md:left-[7vw] md:top-[19vh]'
+    w: [56, 21],
+    left: [7, 7],
+    top: [28, 19]
   },
   {
     src: '/images/cards/2.svg',
     smShow: false,
-    className: 'md:w-[21vw] md:left-[7vw] md:top-[43vh]'
+    w: [undefined, 21],
+    left: [undefined, 7],
+    top: [undefined, 43]
   },
   {
     src: '/images/cards/3.svg',
     smShow: false,
-    className: 'md:w-[21vw] md:left-[8vw] md:top-[64vh]'
+    w: [undefined, 21],
+    left: [undefined, 8],
+    top: [undefined, 64]
   },
   {
     src: '/images/cards/4.svg',
     smShow: true,
-    className: 'w-[35vw] right-[8vw] top-[32vh] md:w-[17vw] md:right-[25vw] md:top-[21vh]'
+    w: [35, 17],
+    right: [8, 25],
+    top: [32, 21]
   },
   {
     src: '/images/cards/5.svg',
     smShow: false,
-    className: 'md:w-[13vw] md:right-[8vw] md:top-[20vh]'
+    w: [undefined, 13],
+    right: [undefined, 8],
+    top: [undefined, 20]
   },
   {
     src: '/images/cards/6.svg',
     smShow: false,
-    className: 'md:w-[21vw] md:right-[4vw] md:top-[43vh]'
+    w: [undefined, 21],
+    right: [undefined, 4],
+    top: [undefined, 43]
   }
 ]
+
+// 卡片组件，包含浮动动画和鼠标响应
+const FloatingCard = ({ card, index }: { card: any; index: number }) => {
+  const cardRef = useRef<HTMLDivElement>(null)
+  const [isHovered, setIsHovered] = useState(false)
+  const time = useRef(0)
+  const transform = useRef(0)
+
+  // 自动浮动动画
+  useEffect(() => {
+    const cardElement = cardRef.current
+    if (!cardElement) return
+
+    let animationId: number
+
+    const animate = () => {
+      time.current += 0.02
+      const A = isHovered ? 0.3 : 0.1
+      const delta = Math.sin(time.current + index * 0.5) * A
+      transform.current += delta
+      cardElement.style.transform = `translateY(${transform.current}px)`
+      animationId = requestAnimationFrame(animate)
+    }
+
+    animate()
+
+    return () => {
+      if (animationId) {
+        cancelAnimationFrame(animationId)
+      }
+    }
+  }, [index, isHovered])
+
+  // 鼠标移动监听
+  useEffect(() => {
+    const handleMouseMove = (e: MouseEvent) => {
+      if (!cardRef.current) return
+
+      const rect = cardRef.current.getBoundingClientRect()
+      const cardCenterX = rect.left + rect.width / 2
+      const cardCenterY = rect.top + rect.height / 2
+
+      const distanceX = e.clientX - cardCenterX
+      const distanceY = e.clientY - cardCenterY
+      const distance = Math.sqrt(distanceX * distanceX + distanceY * distanceY)
+
+      // 鼠标距离影响动画幅度，距离越近影响越大
+      const maxDistance = 200 // 最大影响距离
+      const influence = Math.max(0, 1 - distance / maxDistance)
+
+      setIsHovered(influence > 0.1)
+    }
+
+    window.addEventListener('mousemove', handleMouseMove)
+
+    return () => {
+      window.removeEventListener('mousemove', handleMouseMove)
+    }
+  }, [])
+
+  return (
+    <div
+      ref={cardRef}
+      className={`
+        absolute
+        ${card.smShow ? '' : ' hidden md:block'}
+        ${card.w?.[0] ? `w-[${card.w?.[0]}vw]` : ''}
+        ${card.left?.[0] ? `left-[${card.left?.[0]}vw]` : ''}
+        ${card.right?.[0] ? `right-[${card.right?.[0]}vw]` : ''}
+        ${card.top?.[0] ? `top-[${card.top?.[0]}vh]` : ''}
+        ${card.w?.[1] ? `md:w-[${card.w?.[1]}vw]` : ''}
+        ${card.left?.[1] ? `md:left-[${card.left?.[1]}vw]` : ''}
+        ${card.right?.[1] ? `md:right-[${card.right?.[1]}vw]` : ''}
+        ${card.top?.[1] ? `md:top-[${card.top?.[1]}vh]` : ''}
+      `}
+    >
+      <img
+        src={card.src}
+        onError={(e) => {
+          const target = e.target as HTMLImageElement
+          target.classList.add('hidden')
+        }}
+        className='w-full h-auto'
+      />
+    </div>
+  )
+}
 
 export default function MainSection () {
   return (
@@ -38,15 +138,7 @@ export default function MainSection () {
       {/* 卡片图片部分 */}
       <div className='absolute left-0 w-screen top-0 bottom-0 z-1'>
         {cards.map((card, index) => (
-          <img
-            key={index}
-            src={card.src}
-            onError={(e) => {
-              const target = e.target as HTMLImageElement
-              target.classList.add('hidden')
-            }}
-            className={'absolute ' + card.className + (card.smShow ? '' : ' hidden md:block')}
-          />
+          <FloatingCard key={index} card={card} index={index} />
         ))}
       </div>
       {/* 主体部分 */}
