@@ -110,15 +110,25 @@ const FloatingCard = ({ card, index }: { card: any; index: number }) => {
       className={`
         absolute
         ${card.smShow ? '' : ' hidden md:block'}
-        ${card.w?.[0] ? `w-[${card.w?.[0]}vw]` : ''}
-        ${card.left?.[0] ? `left-[${card.left?.[0]}vw]` : ''}
-        ${card.right?.[0] ? `right-[${card.right?.[0]}vw]` : ''}
-        ${card.top?.[0] ? `top-[${card.top?.[0]}vh]` : ''}
-        ${card.w?.[1] ? `md:w-[${card.w?.[1]}vw]` : ''}
-        ${card.left?.[1] ? `md:left-[${card.left?.[1]}vw]` : ''}
-        ${card.right?.[1] ? `md:right-[${card.right?.[1]}vw]` : ''}
-        ${card.top?.[1] ? `md:top-[${card.top?.[1]}vh]` : ''}
-      `}
+        w-(--card-width)
+        left-(--card-left)
+        right-(--card-right)
+        top-(--card-top)
+        md:w-(--card-width-md)
+        md:left-(--card-left-md)
+        md:right-(--card-right-md)
+        md:top-(--card-top-md)
+        `}
+      style={{
+        '--card-width': card.w?.[0] ? `${card.w[0]}vw` : 'auto',
+        '--card-left': card.left?.[0] ? `${card.left[0]}vw` : 'auto',
+        '--card-right': card.right?.[0] ? `${card.right[0]}vw` : 'auto',
+        '--card-top': card.top?.[0] ? `${card.top[0]}vh` : 'auto',
+        '--card-width-md': card.w?.[1] ? `${card.w[1]}vw` : 'auto',
+        '--card-left-md': card.left?.[1] ? `${card.left[1]}vw` : 'auto',
+        '--card-right-md': card.right?.[1] ? `${card.right[1]}vw` : 'auto',
+        '--card-top-md': card.top?.[1] ? `${card.top[1]}vh` : 'auto',
+      } as React.CSSProperties}
     >
       <img
         src={card.src}
