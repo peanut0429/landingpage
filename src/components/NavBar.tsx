@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useState, useEffect, useRef } from 'react'
 
 const navLinks = [
   { name: '功能介绍', href: '#intro' },
@@ -9,15 +9,52 @@ const navLinks = [
 
 export default function NavBar () {
   const [menuOpen, setMenuOpen] = useState(false)
+  const [showQRCode, setShowQRCode] = useState(false)
+  const qrCodeRef = useRef<HTMLDivElement>(null)
+
+  // 点击外部区域关闭二维码
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (qrCodeRef.current && !qrCodeRef.current.contains(event.target as Node)) {
+        setShowQRCode(false)
+      }
+    }
+
+    if (showQRCode) {
+      document.addEventListener('mousedown', handleClickOutside)
+    }
+
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside)
+    }
+  }, [showQRCode])
 
   return (
     <nav className='fixed top-0 left-0 w-full z-50 transition-all backdrop-blur-[3px]'>
       <div className='max-w-7xl mx-auto px-4 md:px-8 flex items-center justify-between h-16'>
         {/* Logo */}
-        <a href='#main' className='flex items-center gap-2'>
-          <img src='/images/logo-hustoday-with-text.svg' alt='logo' className='h-11 hidden md:block' />
-          <img src='/images/logo-hustoday-text.svg' alt='logo' className='h-4 md:hidden' />
-        </a>
+        <div className='flex relative flex-row items-center' ref={qrCodeRef}>
+          <a href='#main' className='flex items-center gap-2'>
+            <img src='/images/logo-hustoday-with-text.svg' alt='logo' className='h-11 hidden md:block' />
+            <img src='/images/logo-hustoday-text.svg' alt='logo' className='h-4 md:hidden' />
+          </a>
+          {/* <button
+            className='user-group-btn text-[#2D1B0F] hover:text-[#FF7667] font-medium transition cursor-pointer'
+            onClick={() => setShowQRCode(!showQRCode)}
+          >
+            用户群
+          </button> */}
+          {/* 二维码展示 */}
+          {showQRCode && (
+            <div className='absolute top-full left-0 mt-2 bg-white rounded-lg shadow-lg p-4 z-50 border border-gray-200'>
+              <img
+                src='/images/qrcode-by-wx.jpg'
+                alt='用户群二维码'
+                className='w-32 h-32 object-contain'
+              />
+            </div>
+          )}
+        </div>
         {/* 桌面端导航 */}
         <div className='hidden md:flex items-center gap-8'>
           {navLinks.map(link => (
