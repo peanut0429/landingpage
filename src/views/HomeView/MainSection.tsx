@@ -199,7 +199,7 @@ export default function MainSection () {
             </div>
           </a>
           <a
-            href='https://hustapp-cdn.hust.online/artifacts/android/116/app-release.apk'
+            href='https://hustapp-cdn.hust.online/artifacts/android/168/app-release.apk'
             target='_blank'
             rel='noreferrer'
             className='flex items-center justify-center px-6 py-3 rounded-full bg-[#FF7667] text-white font-bold shadow hover:bg-[#ff3b2f] transition font-10 lg:font-18'
