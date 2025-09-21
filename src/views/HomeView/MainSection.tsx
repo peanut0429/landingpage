@@ -199,7 +199,7 @@ export default function MainSection () {
             </div>
           </a>
           <a
-            href='https://hustapp-cdn.hust.online/artifacts/android/168/app-release.apk'
+            href='https://hustapp-cdn.hust.online/artifacts/android/215/app-release.apk'
             target='_blank'
             rel='noreferrer'
             className='flex items-center justify-center px-6 py-3 rounded-full bg-[#FF7667] text-white font-bold shadow hover:bg-[#ff3b2f] transition font-10 lg:font-18'
@@ -208,7 +208,7 @@ export default function MainSection () {
             <div className='flex-1 flex items-center justify-center'>
               <div>
                 <span className='inline-block'>Android</span>&nbsp;
-                <span className='inline-block'>内测</span>
+                <span className='inline-block'>v1.1.3</span>
               </div>
             </div>
           </a>
