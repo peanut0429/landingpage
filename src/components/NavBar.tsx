@@ -1,16 +1,23 @@
 import React, { useState, useEffect, useRef } from 'react'
 
-const navLinks = [
-  { name: '功能介绍', href: '#intro' },
-  { name: '内测', href: '#main' },
-  { name: '问题反馈', href: 'https://bingyanstudio.feishu.cn/share/base/form/shrcnvBqaDfCaAeqdK0Sj8JcBab', outside: true },
-  { name: '关于我们', href: '#footer' }
-]
+interface NavBarProps {
+  setIsBetaModalOpen: (value: boolean) => void
+}
 
-export default function NavBar () {
+export default function NavBar ({ setIsBetaModalOpen }: NavBarProps) {
   const [menuOpen, setMenuOpen] = useState(false)
   const [showQRCode, setShowQRCode] = useState(false)
   const qrCodeRef = useRef<HTMLDivElement>(null)
+
+  const handleBetaClick = () => setIsBetaModalOpen(true)
+
+  const navLinks = [
+    { name: '下载', href: '#main' },
+    { name: '功能介绍', href: '#intro' },
+    { name: '问题反馈', href: 'https://bingyanstudio.feishu.cn/share/base/form/shrcnvBqaDfCaAeqdK0Sj8JcBab', outside: true },
+    { name: '关于我们', href: '#footer' },
+    { name: '内测', onClick: handleBetaClick },
+  ]
 
   // 点击外部区域关闭二维码
   useEffect(() => {
@@ -61,9 +68,10 @@ export default function NavBar () {
             <a
               key={link.name}
               href={link.href}
-              className='text-[#2D1B0F] hover:text-[#FF7667] font-medium transition'
+              className='text-[#2D1B0F] hover:text-[#FF7667] font-medium transition cursor-pointer'
               target={link.outside ? '_blank' : '_self'}
               rel={link.outside ? 'noopener noreferrer' : ''}
+              onClick={() => link.onClick?.()}
             >
               {link.name}
             </a>
@@ -114,8 +122,11 @@ export default function NavBar () {
             <a
               key={link.name}
               href={link.href}
-              className='block py-2 text-[#2D1B0F] hover:text-[#FF7667] font-medium transition'
-              onClick={() => setMenuOpen(false)}
+              className='block py-2 text-[#2D1B0F] hover:text-[#FF7667] font-medium transition cursor-pointer'
+              onClick={() => {
+                setMenuOpen(false)
+                link.onClick?.()
+              }}
               target={link.outside ? '_blank' : '_self'}
               rel={link.outside ? 'noopener noreferrer' : ''}
             >

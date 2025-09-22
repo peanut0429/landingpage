@@ -187,7 +187,7 @@ export default function MainSection () {
         {/* 下载按钮 */}
         <div className='flex flex-row gap-4 w-full max-w-[100vw] justify-center'>
           <a
-            href='https://testflight.apple.com/join/5F3p99J7'
+            href='https://apps.apple.com/cn/app/hustoday/id6749206520'
             target='_blank'
             rel='noreferrer'
             className='flex items-center justify-center px-6 py-3 rounded-full bg-[#FF7667] text-white font-bold shadow hover:bg-[#ff3b2f] transition font-10 lg:font-18'
@@ -195,7 +195,7 @@ export default function MainSection () {
             <img src='/images/apple.svg' className='w-5 h-5 mr-2' />
             <div>
               <span className='inline-block'>iOS</span>&nbsp;
-              <span className='inline-block'>内测</span>
+              {/* <span className='inline-block'>下载</span> */}
             </div>
           </a>
           <a
@@ -208,22 +208,22 @@ export default function MainSection () {
             <div className='flex-1 flex items-center justify-center'>
               <div>
                 <span className='inline-block'>Android</span>&nbsp;
-                <span className='inline-block'>v1.1.3</span>
+                {/* <span className='inline-block'>下载</span> */}
               </div>
             </div>
           </a>
         </div>
         {/* 用户群提示 */}
         <div className='mt-6 text-center relative'>
-          <div className='text-[#A08B7D] text-sm font-alibaba_puhuiti font-thin lg:text-base text-black font-800'>
-            用户群：
-            <span
-              className='underline cursor-pointer hover:text-[#FF7667] transition-colors duration-200 select-none'
-              onClick={handleCopyGroupNumber}
-              title='点击复制群号'
-            >
-              {groupNumber}
-            </span>（QQ群）
+          <div className='mt-6 text-center'>
+            <p className='text-[#A08B7D] font-alibaba_puhuiti font-thin text-sm'>
+              用户群：
+              <span
+                className='font-bold text-[#FF7667] ml-1 cursor-pointer hover:text-[#FF7667] transition-colors duration-200 select-none'
+                onClick={handleCopyGroupNumber}
+              >680525929
+              </span>（QQ）
+            </p>
           </div>
 
           {/* 已复制提示动画 */}
