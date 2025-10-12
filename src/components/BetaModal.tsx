@@ -66,7 +66,7 @@ export default function BetaModal ({ isOpen, onClose }: BetaModalProps) {
             iOS
           </a>
           <a
-            href='https://hustapp-cdn.hust.online/artifacts/android/215/app-release.apk'
+            href='https://hustapp-cdn.hust.online/artifacts/android/227/app-release.apk'
             target='_blank'
             rel='noreferrer'
             className='flex items-center justify-center px-4 py-2 rounded-full bg-[#FF7667] text-white text-sm font-bold hover:bg-[#ff3b2f] transition font-alibaba_puhuiti'
