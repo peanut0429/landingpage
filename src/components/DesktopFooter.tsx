@@ -4,17 +4,15 @@ export default function DesktopFooter () {
       {/* 左侧LOGO与介绍 */}
       <div className='flex-1 min-w-[220px] flex flex-col flex-[2] gap-2'>
         <div className='mb-2'>
-          <img src='/images/logo-bingyan-with-text.svg' alt='Bingyan Studio' className='h-8 mb-2' />
+          <div className='h-8 mb-2 flex items-center text-[#2D1B0F] font-bold text-lg'>软件工程项目团队</div>
         </div>
         <div className='text-sm text-[#656565] leading-6 mb-1 font-alibaba_puhuiti font-thin'>
-          冰岩作坊，成立于1999年，是秉着独立自主、不断创新的核心精神，
-          怀着做紧跟Web潮流的IT人的目标，
-          走在中国高校互联网开发前列的学生团队。
+          这是2023级软件工程课程设计项目儿童教育的落地页，该项目由来自CS2305的曹鼎言<br></br>张华力，胡超然，林奕嘉，袁心悦小组完成。
         </div>
         <div className='text-xs text-[#A0A0A0] leading-6 mt-2 font-alibaba_puhuiti font-thin'>
-          2023 © Powered by Bingyan Studio. All Rights Reserved.
+          2025 © 儿童教学. All Rights Reserved.
           <br />
-          备案号:鄂ICP备05011693号
+          备案号: 不存在
         </div>
       </div>
       {/* 右侧三列 */}
@@ -25,54 +23,34 @@ export default function DesktopFooter () {
           <div className='leading-6 mb-1'>
             <span className='text-[#FFA8AA] text-[0.83rem]'>邮箱 </span>
             <a
-              href='mailto:contact@bingyan.net'
+              href='mailto:contact@example.com'
               className='underline'
             >
-              CONTACT@BINGYAN.NET
+              U202399999@hust.edu.cn
             </a>
           </div>
           <div className='leading-6'>
             <span className='text-[#FFA8AA] text-[0.83rem]'>地址 </span>
-            <span>武汉市洪山区珞喻路1037号亮胜楼1006</span>
+            <span>湖北省武汉市洪山区华中科技大学南一楼804</span>
           </div>
         </div>
         {/* 友情链接 */}
         <div className='flex flex-col flex-[2]'>
           <div className='text-[#ED7370] font-bold leading-6 text-base mb-6'>相关链接</div>
           <div className='leading-6 mb-1'>
-            <a href='https://www.bingyan.net'>冰岩作坊</a>
+            <a href='https://www.duolingo.cn/'>项目参考</a>
           </div>
           <div className='leading-6 mb-1 hidden'>
-            <a href='#'>日常招新报名</a>
+            <a href='https://gitee.com/HomeArchbishop/math-whiz'>前端仓库</a>
           </div>
           <div className='leading-6 mb-1'>
-            <a href='/contracts/agreement'>用户协议</a>
+            <a href='https://gitee.com/SoftwareEngineering2025/projects'>后端仓库</a>
           </div>
           <div className='leading-6'>
-            <a href='/contracts/privacy'>隐私政策</a>
+          <a href='https://gitee.com/HomeArchbishop/math-whiz'>前端仓库</a>
           </div>
         </div>
-        {/* 关注我们 */}
-        <div className='flex flex-col flex-[3]'>
-          <div className='text-[#ED7370] font-bold leading-6 text-base mb-6'>关注我们</div>
-          <div className='flex flex-row flex-wrap items-center gap-2'>
-            <div>
-              <div className='leading-6'>
-                <span className='text-[#FFA8AA] text-[0.83rem]'>小红书 </span>
-                <a href='https://www.xiaohongshu.com/user/profile/626e954c00000000210259f5'>HUSTODAY</a>
-              </div>
-              <div className='leading-6'>
-                <span className='text-[#FFA8AA] text-[0.83rem]'>小红书 </span>
-                <a href='https://www.xiaohongshu.com/user/profile/6256f172000000001000684c'>冰岩作坊</a>
-              </div>
-              <div className='leading-6'>
-                <span className='text-[#FFA8AA] text-[0.83rem]'>公众号 </span>
-                <span>冰岩作坊</span>
-              </div>
-            </div>
-            <img src='/images/qrcode-by-wx.jpg' alt='冰岩作坊' className='w-[64px] h-[64px]' />
-          </div>
-        </div>
+        
       </div>
     </footer>
   )

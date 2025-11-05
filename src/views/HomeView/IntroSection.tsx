@@ -10,32 +10,32 @@ interface IntroItem {
 
 const introItems: IntroItem[] = [
   {
-    title: '智能日程',
-    description: '还在为手动录入实验课、实训课而烦恼吗？hustoday 能一键智能导入你的全部课表，精准识别所有课程类型。搭配免费的桌面小组件，让你的大学生活，从此告别匆忙，尽在掌握。',
-    imageUrl: '/images/intro/智能日程.svg',
+    title: '操作极简',
+    description: '登陆后开机即用，让孩子一键进入学习模式',
+    imageUrl: '/images/intro/entrance.jpg',
     imageRatio: 781 / 665,
-    imageAlt: '智能日程'
+    imageAlt: '登陆界面'
   },
   {
-    title: '校园热点',
-    description: '由「喻家山下」团队为 hustoday 独家运营，无论是选课通知、重要讲座，还是人声鼎沸的校园热点，我们都为你精准推送。无需费力搜寻，让你足不出户，也能成为最了解华科的人。',
-    imageUrl: '/images/intro/校园热点.png',
+    title: '错题快练',
+    description: '错题本随学随练，让孩子快速掌握知识点',
+    imageUrl: '/images/intro/wrongpage.jpg',
     imageRatio: 693 / 672,
-    imageAlt: '校园热点'
+    imageAlt: '错题本'
   },
   {
-    title: '全面搜索',
-    description: '还在为找一份通知、一个邮箱、或是一个办事流程而焦头烂额？hustoday 的全面搜索功能，为你聚合了你需要的答案，不必再迷失于繁杂的网页中，只是一次输入，剩下的，请放心交给我们。',
-    imageUrl: '/images/intro/全面搜索.svg',
+    title: '界面友好',
+    description: '界面简洁，操作流畅，让孩子轻松上手',
+    imageUrl: '/images/intro/calculate.jpg',
     imageRatio: 601 / 609,
-    imageAlt: '全面搜索'
+    imageAlt: '做题界面'
   },
   {
-    title: '选课助手',
-    description: '每一门选修课，都应是一次有趣的探索，而非一场未知的赌博。hustoday 的「爱选修」功能，汇集了华科史上最全的选修课程库，与历届学长学姐最真实的"避坑"指南和高分评价，让你的每一分学分都物超所值。',
-    imageUrl: '/images/intro/选课助手.svg',
+    title: '多语言适配',
+    description: '支持多种语言，走向国际教育',
+    imageUrl: '/images/intro/multilanguage.jpg',
     imageRatio: 743 / 601,
-    imageAlt: '选课助手'
+    imageAlt: '中英文切换'
   }
 ]
 
@@ -111,7 +111,7 @@ export default function IntroSection () {
                 }
               `}
             >
-              {/* 文字区域 - 独立显示，不依赖图片加载 */}
+              {/* 文字区域 - 独立显示，不依赖图片加载（占位） */}
               <div
                 className={`
                   w-full md:flex-1 text-center md:text-left space-y-3 md:space-x-6
@@ -124,7 +124,9 @@ export default function IntroSection () {
                   }
                 `}
               >
-                <img src={`/images/intro/t-${item.title}.svg`} alt={item.title} className='h-8 w-auto mx-auto md:mx-0' />
+                <div className='h-8 w-auto mx-auto md:mx-0 text-[#2D1B0F] font-bold text-lg md:text-xl'>
+                  {item.title}
+                </div>
                 <p className='text-gray-600 leading-relaxed text-4 leading-6 font-alibaba_puhuiti font-thin'>
                   {item.description}
                 </p>

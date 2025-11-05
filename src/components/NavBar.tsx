@@ -13,9 +13,9 @@ export default function NavBar ({ setIsBetaModalOpen }: NavBarProps) {
 
   const navLinks = [
     { name: '下载', href: '#main' },
-    { name: '功能介绍', href: '#intro' },
-    { name: '问题反馈', href: 'https://bingyanstudio.feishu.cn/share/base/form/shrcnvBqaDfCaAeqdK0Sj8JcBab', outside: true },
-    { name: '关于我们', href: '#footer' },
+    { name: '功能', href: '#intro' },
+    { name: '反馈', href: '#feedback', outside: false },
+    { name: '关于', href: '#footer' },
     { name: '内测', onClick: handleBetaClick },
   ]
 
@@ -39,11 +39,11 @@ export default function NavBar ({ setIsBetaModalOpen }: NavBarProps) {
   return (
     <nav className='fixed top-0 left-0 w-full z-50 transition-all backdrop-blur-[3px]'>
       <div className='max-w-7xl mx-auto px-4 md:px-8 flex items-center justify-between h-16'>
-        {/* Logo */}
+        {/* Logo（占位） */}
         <div className='flex relative flex-row items-center' ref={qrCodeRef}>
           <a href='#main' className='flex items-center gap-2'>
-            <img src='/images/logo-hustoday-with-text.svg' alt='logo' className='h-11 hidden md:block' />
-            <img src='/images/logo-hustoday-text.svg' alt='logo' className='h-4 md:hidden' />
+            <div className='h-11 hidden md:flex items-center text-[#2D1B0F] font-bold text-xl'>MATH-WHIZ</div>
+            <div className='h-4 md:hidden flex items-center text-[#2D1B0F] font-bold text-base'>软件工程项目</div>
           </a>
           {/* <button
             className='user-group-btn text-[#2D1B0F] hover:text-[#FF7667] font-medium transition cursor-pointer'

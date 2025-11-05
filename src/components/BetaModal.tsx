@@ -50,14 +50,14 @@ export default function BetaModal ({ isOpen, onClose }: BetaModalProps) {
         {/* 标题 */}
         <div className='text-center mb-4'>
           <h2 className='text-lg text-[#2D1B0F] font-alibaba_puhuiti'>
-            内测版本 抢先体验
+            内测版本（占位）
           </h2>
         </div>
 
         {/* 下载按钮 */}
         <div className='flex gap-3 justify-center items-center'>
           <a
-            href='https://testflight.apple.com/join/5F3p99J7'
+            href='#ios-testflight-link'
             target='_blank'
             rel='noreferrer'
             className='flex items-center justify-center px-4 py-2 rounded-full bg-[#FF7667] text-white text-sm font-bold hover:bg-[#ff3b2f] transition font-alibaba_puhuiti'
@@ -66,7 +66,7 @@ export default function BetaModal ({ isOpen, onClose }: BetaModalProps) {
             iOS
           </a>
           <a
-            href='https://hustapp-cdn.hust.online/artifacts/android/227/app-release.apk'
+            href='#android-apk-link'
             target='_blank'
             rel='noreferrer'
             className='flex items-center justify-center px-4 py-2 rounded-full bg-[#FF7667] text-white text-sm font-bold hover:bg-[#ff3b2f] transition font-alibaba_puhuiti'
